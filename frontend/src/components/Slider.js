@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const slides = [
-  { title: 'iPhone 15 Pro Max', subtitle: 'Titanium. So strong. So light. So Pro.', tag: 'NEW ARRIVAL', discount: '10% OFF', price: '₹1,34,900', cta: 'Shop Now', link: '/products?category=Mobiles', bg: 'linear-gradient(135deg, #0A0E1A 0%, #1A1035 50%, #0D1B2A 100%)', accent: '#00D4FF', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=80', glow: 'rgba(0,212,255,0.3)' },
+  { title: 'iPhone 15 Pro Max', subtitle: 'Titanium. So strong. So light. So Pro.', tag: 'NEW ARRIVAL', discount: '10% OFF', price: '₹1,34,900', cta: 'Shop Now', link: '/products?category=Mobiles', bg: 'linear-gradient(135deg, #0A0E1A 0%, #1A1035 50%, #0D1B2A 100%)', accent: '#00D4FF', img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80', glow: 'rgba(0,212,255,0.3)' },
   { title: 'MacBook Pro M3', subtitle: 'Mind-blowing. Head-turning. Game-changing.', tag: 'BEST SELLER', discount: '9% OFF', price: '₹1,99,900', cta: 'Explore Now', link: '/products?category=Laptops', bg: 'linear-gradient(135deg, #0A0E1A 0%, #1A2010 50%, #0D1B0A 100%)', accent: '#10B981', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80', glow: 'rgba(16,185,129,0.3)' },
   { title: 'Sony Bravia XR OLED', subtitle: 'Where picture meets perfection.', tag: 'HOT DEAL', discount: '16% OFF', price: '₹2,49,900', cta: 'Buy Now', link: '/products?category=TVs', bg: 'linear-gradient(135deg, #0A0E1A 0%, #1A0A0A 50%, #2A0D0D 100%)', accent: '#FF6B35', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500&q=80', glow: 'rgba(255,107,53,0.3)' }
 ];
@@ -65,7 +65,7 @@ export default function Slider() {
         {/* Image */}
         <div className="slider-img-wrap">
           <div style={{ position: 'absolute', width: '80%', height: '80%', borderRadius: '50%', background: slide.glow, filter: 'blur(50px)', opacity: 0.5 }} />
-          <img src={slide.img} alt={slide.title} className="slider-img" />
+          <img src={slide.img} alt={slide.title} className="slider-img" onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&q=80'; }} />
         </div>
       </div>
 
