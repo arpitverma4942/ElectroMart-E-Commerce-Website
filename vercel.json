@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://electromart-backend.onrender.com/api/$1"
+      "dest": "https://electromart-backend-24hu.onrender.com/api/$1"
     },
     {
       "src": "/(.*)",

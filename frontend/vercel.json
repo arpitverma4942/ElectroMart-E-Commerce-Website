@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://electromart-backend.onrender.com/api/:path*"
+      "destination": "https://electromart-backend-24hu.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
