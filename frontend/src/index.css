@@ -188,7 +188,13 @@ a { text-decoration: none; color: inherit; }
 
   /* Admin */
   .admin-layout { flex-direction: column !important; }
-  .admin-sidebar { width: 100% !important; display: flex !important; flex-wrap: wrap !important; padding: 12px !important; gap: 4px !important; }
+  .admin-sidebar { width: 100% !important; padding: 10px 12px !important; border-right: none !important; border-bottom: 1px solid rgba(0,212,255,0.15) !important; box-sizing: border-box !important; }
+  .admin-side-title { display: none !important; }
+  .admin-nav-list { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; flex-direction: row !important; }
+  .admin-nav-item { padding: 10px 4px !important; text-align: center !important; font-size: 11px !important; background: rgba(0,212,255,0.08) !important; border-radius: 8px !important; border: 1px solid rgba(0,212,255,0.15) !important; border-left: none !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  .admin-nav-item.active { border: 1px solid #00D4FF !important; border-left: none !important; }
+  .admin-main { padding: 16px 12px !important; }
+  .admin-two-cols { grid-template-columns: 1fr !important; }
   .admin-table-header { display: none !important; }
   .admin-table-row { grid-template-columns: 1fr !important; gap: 6px !important; padding: 12px !important; }
 
