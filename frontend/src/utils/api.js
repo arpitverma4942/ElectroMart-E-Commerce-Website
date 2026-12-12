@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API = axios.create({ baseURL: '/api' });
+const baseURL = process.env.REACT_APP_API_URL
+  ? (process.env.REACT_APP_API_URL.endsWith('/api') ? process.env.REACT_APP_API_URL : `${process.env.REACT_APP_API_URL}/api`)
+  : '/api';
+
+const API = axios.create({ baseURL });
 
 API.interceptors.request.use((config) => {
   const user = JSON.parse(localStorage.getItem('user') || '{}');

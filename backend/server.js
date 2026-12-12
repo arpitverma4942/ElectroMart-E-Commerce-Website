@@ -22,6 +22,11 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
 app.use('/api/upload', require('./routes/uploadRoutes'));
 
+// Health check route for Render
+app.get('/', (req, res) => {
+  res.send('⚡ Electromart Backend API is running!');
+});
+
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ MongoDB Connected'))
