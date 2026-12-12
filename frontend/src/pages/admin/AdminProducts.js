@@ -105,33 +105,35 @@ export default function AdminProducts() {
       </div>
 
       {loading ? <div className="loading-spinner">⚡ Loading...</div> : (
-        <div style={styles.table}>
-          <div style={styles.tableHeader}>
-            <span>Product</span><span>Category</span><span>Price</span><span>Stock</span><span>Status</span><span>Actions</span>
-          </div>
-          {products.map(p => (
-            <div key={p._id} style={styles.tableRow}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <img src={p.images?.[0]} alt={p.name} style={styles.thumb}
-                  onError={e => e.target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=50'} />
-                <div>
-                  <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>{p.name.slice(0, 28)}</div>
-                  <div style={{ color: '#64748B', fontSize: 11 }}>{p.brand}</div>
+        <div className="admin-table-container">
+          <div style={{ ...styles.table, minWidth: 680 }}>
+            <div style={styles.tableHeader}>
+              <span>Product</span><span>Category</span><span>Price</span><span>Stock</span><span>Status</span><span>Actions</span>
+            </div>
+            {products.map(p => (
+              <div key={p._id} style={styles.tableRow}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <img src={p.images?.[0]} alt={p.name} style={styles.thumb}
+                    onError={e => e.target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=50'} />
+                  <div>
+                    <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>{p.name.slice(0, 28)}</div>
+                    <div style={{ color: '#64748B', fontSize: 11 }}>{p.brand}</div>
+                  </div>
+                </div>
+                <span style={{ color: '#94A3B8', fontSize: 13 }}>{p.category}</span>
+                <span style={{ color: '#FFD700', fontWeight: 700, fontFamily: "'Orbitron', monospace", fontSize: 13 }}>₹{p.price?.toLocaleString('en-IN')}</span>
+                <span style={{ color: p.stock < 5 ? '#EF4444' : '#10B981', fontWeight: 700 }}>{p.stock}</span>
+                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                  {p.isFeatured && <span style={{ ...styles.chip, background: 'rgba(255,215,0,0.2)', color: '#FFD700' }}>⭐</span>}
+                  {p.isNewArrival && <span style={{ ...styles.chip, background: 'rgba(16,185,129,0.2)', color: '#10B981' }}>🆕</span>}
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button onClick={() => openEdit(p)} style={styles.editBtn}><Edit size={14} /></button>
+                  <button onClick={() => handleDelete(p._id, p.name)} style={styles.deleteBtn}><Trash2 size={14} /></button>
                 </div>
               </div>
-              <span style={{ color: '#94A3B8', fontSize: 13 }}>{p.category}</span>
-              <span style={{ color: '#FFD700', fontWeight: 700, fontFamily: "'Orbitron', monospace", fontSize: 13 }}>₹{p.price?.toLocaleString('en-IN')}</span>
-              <span style={{ color: p.stock < 5 ? '#EF4444' : '#10B981', fontWeight: 700 }}>{p.stock}</span>
-              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                {p.isFeatured && <span style={{ ...styles.chip, background: 'rgba(255,215,0,0.2)', color: '#FFD700' }}>⭐</span>}
-                {p.isNewArrival && <span style={{ ...styles.chip, background: 'rgba(16,185,129,0.2)', color: '#10B981' }}>🆕</span>}
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button onClick={() => openEdit(p)} style={styles.editBtn}><Edit size={14} /></button>
-                <button onClick={() => handleDelete(p._id, p.name)} style={styles.deleteBtn}><Trash2 size={14} /></button>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
 

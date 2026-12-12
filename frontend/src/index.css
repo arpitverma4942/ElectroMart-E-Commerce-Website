@@ -195,8 +195,7 @@ a { text-decoration: none; color: inherit; }
   .admin-nav-item.active { border: 1px solid #00D4FF !important; border-left: none !important; }
   .admin-main { padding: 16px 12px !important; }
   .admin-two-cols { grid-template-columns: 1fr !important; }
-  .admin-table-header { display: none !important; }
-  .admin-table-row { grid-template-columns: 1fr !important; gap: 6px !important; padding: 12px !important; }
+  .admin-table-container { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; background: #111827; border: 1px solid rgba(0,212,255,0.15); border-radius: 12px; margin-bottom: 20px; }
 
   /* Footer */
   .footer-grid { grid-template-columns: 1fr 1fr !important; }

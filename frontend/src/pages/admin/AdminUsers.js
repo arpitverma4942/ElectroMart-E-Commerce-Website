@@ -32,26 +32,28 @@ export default function AdminUsers() {
       </div>
 
       {loading ? <div className="loading-spinner">⚡ Loading...</div> : (
-        <div style={styles.table}>
-          <div style={styles.tableHeader}>
-            <span>User</span><span>Email</span><span>Role</span><span>Joined</span><span>Actions</span>
-          </div>
-          {filtered.map(user => (
-            <div key={user._id} style={styles.tableRow}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={styles.avatar}>{user.name?.[0]?.toUpperCase()}</div>
-                <span style={{ color: '#fff', fontSize: 14 }}>{user.name}</span>
-              </div>
-              <span style={{ color: '#64748B', fontSize: 13 }}>{user.email}</span>
-              <span style={{ ...styles.roleBadge, background: user.role === 'admin' ? 'rgba(0,212,255,0.2)' : 'rgba(100,116,139,0.2)', color: user.role === 'admin' ? '#00D4FF' : '#94A3B8', border: `1px solid ${user.role === 'admin' ? '#00D4FF' : '#475569'}` }}>
-                {user.role === 'admin' ? '⚡ Admin' : '👤 User'}
-              </span>
-              <span style={{ color: '#64748B', fontSize: 13 }}>{new Date(user.createdAt).toLocaleDateString('en-IN')}</span>
-              {user.role !== 'admin' && (
-                <button onClick={() => handleDelete(user._id, user.name)} style={styles.deleteBtn}><Trash2 size={15} /> Delete</button>
-              )}
+        <div className="admin-table-container">
+          <div style={{ ...styles.table, minWidth: 620 }}>
+            <div style={styles.tableHeader}>
+              <span>User</span><span>Email</span><span>Role</span><span>Joined</span><span>Actions</span>
             </div>
-          ))}
+            {filtered.map(user => (
+              <div key={user._id} style={styles.tableRow}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={styles.avatar}>{user.name?.[0]?.toUpperCase()}</div>
+                  <span style={{ color: '#fff', fontSize: 14 }}>{user.name}</span>
+                </div>
+                <span style={{ color: '#64748B', fontSize: 13 }}>{user.email}</span>
+                <span style={{ ...styles.roleBadge, background: user.role === 'admin' ? 'rgba(0,212,255,0.2)' : 'rgba(100,116,139,0.2)', color: user.role === 'admin' ? '#00D4FF' : '#94A3B8', border: `1px solid ${user.role === 'admin' ? '#00D4FF' : '#475569'}` }}>
+                  {user.role === 'admin' ? '⚡ Admin' : '👤 User'}
+                </span>
+                <span style={{ color: '#64748B', fontSize: 13 }}>{new Date(user.createdAt).toLocaleDateString('en-IN')}</span>
+                {user.role !== 'admin' && (
+                  <button onClick={() => handleDelete(user._id, user.name)} style={styles.deleteBtn}><Trash2 size={15} /> Delete</button>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </AdminLayout>

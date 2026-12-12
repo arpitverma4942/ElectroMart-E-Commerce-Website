@@ -36,33 +36,35 @@ export default function AdminOrders() {
       </div>
 
       {loading ? <div className="loading-spinner">⚡ Loading...</div> : (
-        <div style={styles.table}>
-          <div style={styles.tableHeader}>
-            <span>Order ID</span><span>Customer</span><span>Amount</span><span>Payment</span><span>Status</span><span>Date</span><span>Update</span>
-          </div>
-          {filtered.map(order => (
-            <div key={order._id} style={styles.tableRow}>
-              <span style={{ color: '#00D4FF', fontWeight: 700, fontFamily: 'monospace', fontSize: 13 }}>#{order._id?.slice(-8).toUpperCase()}</span>
-              <div>
-                <div style={{ color: '#fff', fontSize: 13 }}>{order.user?.name}</div>
-                <div style={{ color: '#64748B', fontSize: 11 }}>{order.user?.email}</div>
-              </div>
-              <span style={{ color: '#FFD700', fontWeight: 700, fontFamily: "'Orbitron', monospace", fontSize: 13 }}>₹{order.totalAmount?.toLocaleString('en-IN')}</span>
-              <div>
-                <div style={{ color: order.paymentMethod === 'COD' ? '#F59E0B' : '#10B981', fontSize: 12, fontWeight: 700 }}>{order.paymentMethod}</div>
-                <div style={{ color: order.paymentStatus === 'Paid' ? '#10B981' : '#64748B', fontSize: 11 }}>{order.paymentStatus}</div>
-              </div>
-              <span style={{ ...styles.badge, background: `${STATUS_COLORS[order.orderStatus]}20`, color: STATUS_COLORS[order.orderStatus], border: `1px solid ${STATUS_COLORS[order.orderStatus]}50` }}>
-                {order.orderStatus}
-              </span>
-              <span style={{ color: '#64748B', fontSize: 12 }}>{new Date(order.createdAt).toLocaleDateString('en-IN')}</span>
-              {order.orderStatus !== 'Delivered' && order.orderStatus !== 'Cancelled' && (
-                <select value={order.orderStatus} onChange={e => handleStatusUpdate(order._id, e.target.value)} style={styles.statusSelect}>
-                  {ALL_STATUSES.map(s => <option key={s}>{s}</option>)}
-                </select>
-              )}
+        <div className="admin-table-container">
+          <div style={{ ...styles.table, minWidth: 720 }}>
+            <div style={styles.tableHeader}>
+              <span>Order ID</span><span>Customer</span><span>Amount</span><span>Payment</span><span>Status</span><span>Date</span><span>Update</span>
             </div>
-          ))}
+            {filtered.map(order => (
+              <div key={order._id} style={styles.tableRow}>
+                <span style={{ color: '#00D4FF', fontWeight: 700, fontFamily: 'monospace', fontSize: 13 }}>#{order._id?.slice(-8).toUpperCase()}</span>
+                <div>
+                  <div style={{ color: '#fff', fontSize: 13 }}>{order.user?.name}</div>
+                  <div style={{ color: '#64748B', fontSize: 11 }}>{order.user?.email}</div>
+                </div>
+                <span style={{ color: '#FFD700', fontWeight: 700, fontFamily: "'Orbitron', monospace", fontSize: 13 }}>₹{order.totalAmount?.toLocaleString('en-IN')}</span>
+                <div>
+                  <div style={{ color: order.paymentMethod === 'COD' ? '#F59E0B' : '#10B981', fontSize: 12, fontWeight: 700 }}>{order.paymentMethod}</div>
+                  <div style={{ color: order.paymentStatus === 'Paid' ? '#10B981' : '#64748B', fontSize: 11 }}>{order.paymentStatus}</div>
+                </div>
+                <span style={{ ...styles.badge, background: `${STATUS_COLORS[order.orderStatus]}20`, color: STATUS_COLORS[order.orderStatus], border: `1px solid ${STATUS_COLORS[order.orderStatus]}50` }}>
+                  {order.orderStatus}
+                </span>
+                <span style={{ color: '#64748B', fontSize: 12 }}>{new Date(order.createdAt).toLocaleDateString('en-IN')}</span>
+                {order.orderStatus !== 'Delivered' && order.orderStatus !== 'Cancelled' && (
+                  <select value={order.orderStatus} onChange={e => handleStatusUpdate(order._id, e.target.value)} style={styles.statusSelect}>
+                    {ALL_STATUSES.map(s => <option key={s}>{s}</option>)}
+                  </select>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </AdminLayout>
