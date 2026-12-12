@@ -87,7 +87,7 @@ export default function Footer() {
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', padding: '14px 0' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, color: '#475569', fontSize: 12 }}>
           <span>© 2024 ElectroMart. All rights reserved.</span>
-          <span>Made with ❤️ in India | Anand Kumar</span>
+          <span>Made with ❤️ in India | Arpit Verma</span>
         </div>
       </div>
     </footer>
