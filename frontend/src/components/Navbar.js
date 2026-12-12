@@ -62,7 +62,7 @@ export default function Navbar() {
             </Link>
 
             {user ? (
-              <div style={{ position: 'relative' }}>
+              <div style={{ position: 'relative', zIndex: 1001 }}>
                 <button style={styles.userBtn} onClick={() => setDropdownOpen(!dropdownOpen)}>
                   <div style={styles.avatar}>{user.name[0].toUpperCase()}</div>
                 </button>
@@ -149,7 +149,7 @@ const styles = {
   topBar: { background: 'linear-gradient(90deg, #0099BB, #00D4FF)', padding: '5px 0' },
   topInner: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   topText: { fontSize: 11, color: '#000', fontWeight: 600 },
-  mainNav: { background: 'rgba(10,14,26,0.98)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(0,212,255,0.2)', padding: '10px 0' },
+  mainNav: { position: 'relative', zIndex: 100, background: 'rgba(10,14,26,0.98)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(0,212,255,0.2)', padding: '10px 0' },
   mainInner: { display: 'flex', alignItems: 'center', gap: 12 },
   logo: { display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none', flexShrink: 0 },
   logoText: { fontFamily: "'Orbitron', monospace", fontSize: 18, fontWeight: 900, color: '#00D4FF', letterSpacing: 1 },
@@ -160,7 +160,7 @@ const styles = {
   cartBadge: { position: 'absolute', top: 0, right: 0, background: '#FF6B35', color: '#fff', borderRadius: '50%', width: 17, height: 17, fontSize: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 },
   userBtn: { background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' },
   avatar: { width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #00D4FF, #FF6B35)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 15, color: '#000' },
-  dropdown: { position: 'absolute', right: 0, top: '110%', background: '#111827', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 12, minWidth: 190, boxShadow: '0 20px 40px rgba(0,0,0,0.5)', zIndex: 1000, overflow: 'hidden' },
+  dropdown: { position: 'absolute', right: 0, top: 'calc(100% + 8px)', background: '#111827', border: '1px solid rgba(0,212,255,0.3)', borderRadius: 12, minWidth: 200, boxShadow: '0 20px 40px rgba(0,0,0,0.8)', zIndex: 9999, overflow: 'hidden' },
   dropdownHeader: { padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 2 },
   dropItem: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', color: '#CBD5E1', fontSize: 13, transition: 'all 0.15s', textDecoration: 'none' },
   catLink: { padding: '9px 14px', color: '#CBD5E1', fontSize: 13, fontWeight: 500, whiteSpace: 'nowrap', transition: 'all 0.2s', borderBottom: '2px solid transparent', display: 'block', textDecoration: 'none' },
