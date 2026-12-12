@@ -1,23 +1,54 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { adminAPI } from '../../utils/api';
-import { Users, Package, ShoppingBag, DollarSign, TrendingUp, AlertTriangle } from 'lucide-react';
+import { Users, Package, ShoppingBag, DollarSign, AlertTriangle } from 'lucide-react';
 
 function AdminLayout({ children }) {
+  const location = useLocation();
+
   return (
-    <div style={{ display: 'flex', minHeight: 'calc(100vh - 120px)' }}>
-      <aside style={styles.sidebar}>
-        <h3 style={styles.sideTitle}>⚡ Admin Panel</h3>
-        {[
-          { to: '/admin', label: '📊 Dashboard' },
-          { to: '/admin/products', label: '📦 Products' },
-          { to: '/admin/orders', label: '🛒 Orders' },
-          { to: '/admin/users', label: '👥 Users' },
-        ].map(({ to, label }) => (
-          <Link key={to} to={to} style={styles.sideLink}>{label}</Link>
-        ))}
+    <div className="admin-layout">
+      <style>{`
+        .admin-layout { display: flex; min-height: calc(100vh - 120px); }
+        .admin-sidebar { width: 220px; background: #0D1117; border-right: 1px solid rgba(0,212,255,0.15); padding: 24px 0; flex-shrink: 0; }
+        .admin-side-title { font-family: 'Orbitron', monospace; font-size: 14px; color: #00D4FF; padding: 0 20px 20px; border-bottom: 1px solid rgba(0,212,255,0.1); margin-bottom: 8px; }
+        .admin-nav-list { display: flex; flex-direction: column; }
+        .admin-nav-item { display: block; padding: 12px 20px; color: #94A3B8; font-size: 14px; text-decoration: none; transition: all 0.2s; }
+        .admin-nav-item.active { color: #00D4FF; font-weight: 700; background: rgba(0,212,255,0.12); border-left: 3px solid #00D4FF; }
+        .admin-main { flex: 1; padding: 24px; min-width: 0; overflow-x: auto; }
+        .admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .admin-two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+        @media (max-width: 768px) {
+          .admin-layout { flex-direction: column !important; }
+          .admin-sidebar { width: 100% !important; padding: 10px 12px !important; border-right: none !important; border-bottom: 1px solid rgba(0,212,255,0.15) !important; box-sizing: border-box !important; }
+          .admin-side-title { display: none !important; }
+          .admin-nav-list { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; flex-direction: row !important; }
+          .admin-nav-item { padding: 10px 4px !important; text-align: center !important; font-size: 11px !important; background: rgba(0,212,255,0.08) !important; border-radius: 8px !important; border: 1px solid rgba(0,212,255,0.15) !important; border-left: none !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+          .admin-nav-item.active { border: 1px solid #00D4FF !important; border-left: none !important; }
+          .admin-main { padding: 16px 12px !important; }
+          .admin-two-cols { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+      <aside className="admin-sidebar">
+        <h3 className="admin-side-title">⚡ Admin Panel</h3>
+        <div className="admin-nav-list">
+          {[
+            { to: '/admin', label: '📊 Dashboard' },
+            { to: '/admin/products', label: '📦 Products' },
+            { to: '/admin/orders', label: '🛒 Orders' },
+            { to: '/admin/users', label: '👥 Users' },
+          ].map(({ to, label }) => {
+            const active = location.pathname === to;
+            return (
+              <Link key={to} to={to} className={`admin-nav-item ${active ? 'active' : ''}`}>
+                {label}
+              </Link>
+            );
+          })}
+        </div>
       </aside>
-      <div style={{ flex: 1, padding: '24px', overflow: 'auto' }}>{children}</div>
+      <main className="admin-main">{children}</main>
     </div>
   );
 }
@@ -44,7 +75,7 @@ export default function AdminDashboard() {
       <h1 style={styles.pageTitle}>Dashboard</h1>
 
       {/* Stats Grid */}
-      <div style={styles.statsGrid}>
+      <div className="admin-stats-grid">
         {stats.map(({ icon: Icon, label, value, color, bg }) => (
           <div key={label} style={{ ...styles.statCard, background: bg, border: `1px solid ${color}30` }}>
             <div style={{ ...styles.statIcon, background: bg }}><Icon size={24} color={color} /></div>
@@ -56,7 +87,7 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <div style={styles.grid2}>
+      <div className="admin-two-cols">
         {/* Recent Orders */}
         <div style={styles.card}>
           <div style={styles.cardHeader}>
@@ -97,15 +128,6 @@ export default function AdminDashboard() {
           ))}
         </div>
       </div>
-
-      {/* Seed Button */}
-      {/* <div style={styles.card}>
-        <h3 style={styles.cardTitle}><TrendingUp size={16} color="#00D4FF" /> Quick Actions</h3>
-        <button className="btn btn-primary" onClick={() => adminAPI.seedProducts().then(() => alert('✅ 12 sample products seeded!'))}>
-          ⚡ Seed Sample Products
-        </button>
-        <span style={{ color: '#64748B', fontSize: 13, marginLeft: 12 }}>Load demo electronics data into database</span>
-      </div> */}
     </AdminLayout>
   );
 }
@@ -113,19 +135,12 @@ export default function AdminDashboard() {
 export { AdminLayout };
 
 const styles = {
-  sidebar: { width: 220, background: '#0D1117', borderRight: '1px solid rgba(0,212,255,0.15)', padding: '24px 0', flexShrink: 0 },
-  sideTitle: { fontFamily: "'Orbitron', monospace", fontSize: 14, color: '#00D4FF', padding: '0 20px 20px', borderBottom: '1px solid rgba(0,212,255,0.1)', marginBottom: 8 },
-  sideLink: { display: 'block', padding: '12px 20px', color: '#94A3B8', fontSize: 14, textDecoration: 'none', transition: 'all 0.2s' },
   pageTitle: { fontFamily: "'Orbitron', monospace", color: '#00D4FF', fontSize: 22, marginBottom: 24 },
-  statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 24 },
   statCard: { borderRadius: 12, padding: '20px', display: 'flex', alignItems: 'center', gap: 16 },
   statIcon: { width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  grid2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 },
   card: { background: '#111827', border: '1px solid rgba(0,212,255,0.15)', borderRadius: 12, padding: 20, marginBottom: 16 },
   cardHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   cardTitle: { display: 'flex', alignItems: 'center', gap: 8, fontFamily: "'Orbitron', monospace", fontSize: 14, color: '#fff' },
   listItem: { display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.05)', textDecoration: 'none', color: 'inherit' },
   badge: { padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700 }
 };
-
-// Responsive styles injected via style tag in AdminLayout
