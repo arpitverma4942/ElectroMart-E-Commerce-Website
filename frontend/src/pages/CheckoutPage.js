@@ -38,7 +38,6 @@ export default function CheckoutPage() {
     }
     setProcessing(true);
 
-    // Simulate payment processing
     if (paymentMethod === 'CARD') {
       await new Promise(r => setTimeout(r, 2000));
     }
@@ -72,36 +71,52 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container" style={{ padding: '30px 16px' }}>
-      <h1 style={{ fontFamily: "'Orbitron', monospace", color: '#00D4FF', marginBottom: 30 }}>Checkout</h1>
+    <div className="container" style={{ padding: '24px 16px' }}>
+      <style>{`
+        .checkout-grid { display: flex; gap: 24px; align-items: flex-start; }
+        .checkout-pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .checkout-summary { width: 320px; background: #111827; border: 1px solid rgba(0,212,255,0.2); border-radius: 12px; padding: 20px; flex-shrink: 0; }
+        .checkout-form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        @media (max-width: 768px) {
+          .checkout-grid { flex-direction: column !important; }
+          .checkout-summary { width: 100% !important; box-sizing: border-box; }
+          .checkout-pay-options { grid-template-columns: 1fr !important; }
+          .checkout-steps { gap: 16px !important; }
+        }
+        @media (max-width: 480px) {
+          .checkout-form-row { flex-direction: column !important; gap: 0 !important; }
+        }
+      `}</style>
+
+      <h1 style={{ fontFamily: "'Orbitron', monospace", color: '#00D4FF', marginBottom: 24, fontSize: 'clamp(1.3rem, 4vw, 1.8rem)' }}>Checkout</h1>
 
       {/* Steps */}
-      <div style={styles.steps}>
+      <div className="checkout-steps" style={{ display: 'flex', gap: 40, marginBottom: 24, alignItems: 'center', flexWrap: 'wrap' }}>
         {['Shipping Address', 'Payment'].map((s, i) => (
-          <div key={s} style={styles.stepItem}>
-            <div style={{ ...styles.stepCircle, background: step > i + 1 ? '#10B981' : step === i + 1 ? '#00D4FF' : '#374151', color: step >= i + 1 ? '#000' : '#fff' }}>
+          <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 14, background: step > i + 1 ? '#10B981' : step === i + 1 ? '#00D4FF' : '#374151', color: step >= i + 1 ? '#000' : '#fff' }}>
               {step > i + 1 ? <CheckCircle size={16} /> : i + 1}
             </div>
-            <span style={{ color: step === i + 1 ? '#00D4FF' : '#64748B', fontSize: 14 }}>{s}</span>
+            <span style={{ color: step === i + 1 ? '#00D4FF' : '#64748B', fontSize: 14, fontWeight: 600 }}>{s}</span>
           </div>
         ))}
       </div>
 
-      <div style={styles.grid}>
+      <div className="checkout-grid">
         {/* Left */}
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, width: '100%', minWidth: 0 }}>
           {/* Step 1: Address */}
           {step === 1 && (
             <form onSubmit={handleAddrSubmit} style={styles.card}>
               <h3 style={styles.cardTitle}><Truck size={20} color="#00D4FF" /> Shipping Address</h3>
-              <div style={styles.formRow}>
-                <div className="form-group" style={{ flex: 1 }}><label>Full Name</label><input value={address.name} onChange={e => setAddress(a => ({ ...a, name: e.target.value }))} placeholder="Your full name" /></div>
-                <div className="form-group" style={{ flex: 1 }}><label>Phone</label><input value={address.phone} onChange={e => setAddress(a => ({ ...a, phone: e.target.value }))} placeholder="10-digit phone" /></div>
+              <div className="checkout-form-row">
+                <div className="form-group" style={{ flex: 1, minWidth: 200 }}><label>Full Name</label><input value={address.name} onChange={e => setAddress(a => ({ ...a, name: e.target.value }))} placeholder="Your full name" /></div>
+                <div className="form-group" style={{ flex: 1, minWidth: 200 }}><label>Phone</label><input value={address.phone} onChange={e => setAddress(a => ({ ...a, phone: e.target.value }))} placeholder="10-digit phone" /></div>
               </div>
               <div className="form-group"><label>Street Address</label><input value={address.street} onChange={e => setAddress(a => ({ ...a, street: e.target.value }))} placeholder="House no., Street, Area" /></div>
-              <div style={styles.formRow}>
-                <div className="form-group" style={{ flex: 1 }}><label>City</label><input value={address.city} onChange={e => setAddress(a => ({ ...a, city: e.target.value }))} placeholder="City" /></div>
-                <div className="form-group" style={{ flex: 1 }}><label>State</label><input value={address.state} onChange={e => setAddress(a => ({ ...a, state: e.target.value }))} placeholder="State" /></div>
+              <div className="checkout-form-row">
+                <div className="form-group" style={{ flex: 1, minWidth: 140 }}><label>City</label><input value={address.city} onChange={e => setAddress(a => ({ ...a, city: e.target.value }))} placeholder="City" /></div>
+                <div className="form-group" style={{ flex: 1, minWidth: 140 }}><label>State</label><input value={address.state} onChange={e => setAddress(a => ({ ...a, state: e.target.value }))} placeholder="State" /></div>
                 <div className="form-group" style={{ flex: '0 0 120px' }}><label>Pincode</label><input value={address.pincode} onChange={e => setAddress(a => ({ ...a, pincode: e.target.value }))} placeholder="6-digit" /></div>
               </div>
               <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: 14 }}>
@@ -116,20 +131,20 @@ export default function CheckoutPage() {
               <h3 style={styles.cardTitle}><CreditCard size={20} color="#00D4FF" /> Payment Method</h3>
 
               {/* Payment Options */}
-              <div style={styles.payOptions}>
+              <div className="checkout-pay-options">
                 <label style={{ ...styles.payOption, border: paymentMethod === 'COD' ? '2px solid #00D4FF' : '2px solid rgba(0,212,255,0.2)' }}>
                   <input type="radio" name="payment" value="COD" checked={paymentMethod === 'COD'} onChange={() => setPaymentMethod('COD')} style={{ accentColor: '#00D4FF' }} />
-                  <div style={{ fontSize: 24 }}>💵</div>
+                  <div style={{ fontSize: 24, flexShrink: 0 }}>💵</div>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#fff' }}>Cash on Delivery</div>
+                    <div style={{ fontWeight: 700, color: '#fff', fontSize: 14 }}>Cash on Delivery</div>
                     <div style={{ fontSize: 12, color: '#64748B' }}>Pay when you receive</div>
                   </div>
                 </label>
                 <label style={{ ...styles.payOption, border: paymentMethod === 'CARD' ? '2px solid #00D4FF' : '2px solid rgba(0,212,255,0.2)' }}>
                   <input type="radio" name="payment" value="CARD" checked={paymentMethod === 'CARD'} onChange={() => setPaymentMethod('CARD')} style={{ accentColor: '#00D4FF' }} />
-                  <div style={{ fontSize: 24 }}>💳</div>
+                  <div style={{ fontSize: 24, flexShrink: 0 }}>💳</div>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#fff' }}>Credit / Debit Card</div>
+                    <div style={{ fontWeight: 700, color: '#fff', fontSize: 14 }}>Credit / Debit Card</div>
                     <div style={{ fontSize: 12, color: '#64748B' }}>Visa, Mastercard, RuPay</div>
                   </div>
                 </label>
@@ -148,7 +163,7 @@ export default function CheckoutPage() {
                     <label>Name on Card</label>
                     <input value={card.name} onChange={e => setCard(c => ({ ...c, name: e.target.value }))} placeholder="Your name" />
                   </div>
-                  <div style={styles.formRow}>
+                  <div className="checkout-form-row">
                     <div className="form-group" style={{ flex: 1 }}>
                       <label>Expiry (MM/YY)</label>
                       <input value={card.expiry} onChange={e => setCard(c => ({ ...c, expiry: e.target.value }))} placeholder="12/26" maxLength={5} />
@@ -172,17 +187,17 @@ export default function CheckoutPage() {
         </div>
 
         {/* Order Summary */}
-        <div style={styles.summary}>
+        <div className="checkout-summary">
           <h3 style={styles.cardTitle}>Order Summary</h3>
           {cart.map(item => (
             <div key={item._id} style={styles.summaryItem}>
               <img src={item.images?.[0] || ''} alt={item.name} style={styles.summaryImg}
                 onError={e => e.target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=50'} />
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.3 }}>{item.name}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</div>
                 <div style={{ fontSize: 12, color: '#64748B' }}>Qty: {item.quantity}</div>
               </div>
-              <div style={{ color: '#FFD700', fontWeight: 700, fontSize: 14 }}>₹{(item.price * item.quantity).toLocaleString('en-IN')}</div>
+              <div style={{ color: '#FFD700', fontWeight: 700, fontSize: 14, flexShrink: 0 }}>₹{(item.price * item.quantity).toLocaleString('en-IN')}</div>
             </div>
           ))}
           <hr style={{ border: '1px solid rgba(255,255,255,0.1)', margin: '12px 0' }} />
@@ -200,19 +215,12 @@ export default function CheckoutPage() {
 }
 
 const styles = {
-  steps: { display: 'flex', gap: 40, marginBottom: 30, alignItems: 'center' },
-  stepItem: { display: 'flex', alignItems: 'center', gap: 10 },
-  stepCircle: { width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 14 },
-  grid: { display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' },
-  card: { background: '#111827', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 12, padding: 24, marginBottom: 16 },
+  card: { background: '#111827', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 12, padding: 20, marginBottom: 16 },
   cardTitle: { display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'Orbitron', monospace", fontSize: 15, color: '#fff', marginBottom: 20 },
-  formRow: { display: 'flex', gap: 12, flexWrap: 'wrap' },
-  payOptions: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 },
-  payOption: { display: 'flex', alignItems: 'center', gap: 12, padding: 16, borderRadius: 10, cursor: 'pointer', background: 'rgba(0,212,255,0.05)', transition: 'all 0.2s' },
+  payOption: { display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 10, cursor: 'pointer', background: 'rgba(0,212,255,0.05)', transition: 'all 0.2s' },
   cardForm: { background: '#1A2235', border: '1px solid rgba(255,215,0,0.2)', borderRadius: 10, padding: 16, marginBottom: 16 },
   mockBadge: { display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(16,185,129,0.2)', border: '1px solid #10B981', borderRadius: 20, padding: '3px 10px', fontSize: 11, color: '#10B981', marginBottom: 14 },
-  summary: { width: 300, background: '#111827', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 12, padding: 20, flexShrink: 0 },
   summaryItem: { display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 },
-  summaryImg: { width: 48, height: 48, borderRadius: 8, objectFit: 'cover', background: '#1A2235' },
+  summaryImg: { width: 48, height: 48, borderRadius: 8, objectFit: 'cover', background: '#1A2235', flexShrink: 0 },
   summaryRow: { display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontSize: 14, color: '#94A3B8' }
 };
