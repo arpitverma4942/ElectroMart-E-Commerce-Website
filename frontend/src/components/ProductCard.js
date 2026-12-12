@@ -89,9 +89,9 @@ const styles = {
   ratingRow: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 },
   stars: { color: '#FFD700', fontSize: 14 },
   ratingCount: { fontSize: 11, color: '#64748B' },
-  priceRow: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 },
-  price: { fontSize: 18, fontWeight: 700, color: '#FFD700', fontFamily: "'Orbitron', monospace" },
-  originalPrice: { fontSize: 13, color: '#64748B', textDecoration: 'line-through' },
+  priceRow: { display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginBottom: 6 },
+  price: { fontSize: 17, fontWeight: 700, color: '#FFD700', fontFamily: "'Orbitron', monospace", whiteSpace: 'nowrap' },
+  originalPrice: { fontSize: 12, color: '#64748B', textDecoration: 'line-through', whiteSpace: 'nowrap' },
   stock: { marginBottom: 12 },
   addBtn: { width: '100%', padding: '10px', background: 'linear-gradient(135deg, #00D4FF, #0099BB)', border: 'none', borderRadius: 8, color: '#000', fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: "'Exo 2', sans-serif", transition: 'all 0.2s' }
 };
