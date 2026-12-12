@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { productAPI } from '../utils/api';
 import ProductCard from '../components/ProductCard';
-import { Filter, SlidersHorizontal } from 'lucide-react';
+import { Filter, SlidersHorizontal, X } from 'lucide-react';
 
 const CATEGORIES = ['Mobiles', 'Laptops', 'TVs', 'Audio', 'Cameras', 'Tablets', 'Gaming', 'Accessories'];
 const BRANDS = ['Apple', 'Samsung', 'Sony', 'Dell', 'Canon', 'Bose', 'LG', 'OnePlus'];
@@ -46,126 +46,143 @@ export default function ProductsPage() {
 
   return (
     <>
-    <style>{`
-      @media (max-width: 768px) {
-        .products-layout { flex-direction: column !important; }
-        .products-sidebar { width: 100% !important; position: static !important; }
-        .products-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      }
-      @media (max-width: 480px) {
-        .products-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
-      }
-    `}</style>
-    <div className="container" style={{ padding: '30px 16px', display: 'flex', gap: 24 }}>
-      {/* Sidebar Filters */}
-      <aside style={{ ...styles.sidebar, display: showFilters ? 'block' : undefined }}>
-        <div style={styles.filterHeader}>
-          <h3 style={styles.filterTitle}><Filter size={18} /> Filters</h3>
-          <button style={styles.clearBtn} onClick={() => setSearchParams({})}>Clear All</button>
-        </div>
+      <style>{`
+        .products-layout { display: flex; gap: 24px; padding: 30px 16px; min-height: 80vh; }
+        .products-sidebar {
+          width: 240px; flex-shrink: 0; background: #111827; border: 1px solid rgba(0,212,255,0.15);
+          border-radius: 12px; padding: 20px; height: fit-content; position: sticky; top: 140px;
+        }
+        .filter-toggle-btn {
+          display: none; align-items: center; gap: 6px; padding: 8px 14px;
+          background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);
+          border-radius: 8px; color: #00D4FF; cursor: pointer; font-size: 13px; font-weight: 600;
+        }
+        @media (max-width: 768px) {
+          .products-layout { flex-direction: column !important; padding: 16px 12px !important; gap: 16px !important; }
+          .products-sidebar {
+            display: none !important; width: 100% !important; position: static !important; box-sizing: border-box !important;
+          }
+          .products-sidebar.open {
+            display: block !important;
+          }
+          .filter-toggle-btn {
+            display: flex !important;
+          }
+        }
+      `}</style>
 
-        {/* Category */}
-        <div style={styles.filterSection}>
-          <h4 style={styles.filterLabel}>Category</h4>
-          {CATEGORIES.map(cat => (
-            <label key={cat} style={styles.checkItem}>
-              <input type="radio" name="category" checked={category === cat} onChange={() => updateParam('category', cat)} style={{ accentColor: '#00D4FF' }} />
-              <span>{cat}</span>
-            </label>
-          ))}
-        </div>
-
-        {/* Brand */}
-        <div style={styles.filterSection}>
-          <h4 style={styles.filterLabel}>Brand</h4>
-          {BRANDS.map(b => (
-            <label key={b} style={styles.checkItem}>
-              <input type="radio" name="brand" checked={brand === b} onChange={() => updateParam('brand', b)} style={{ accentColor: '#00D4FF' }} />
-              <span>{b}</span>
-            </label>
-          ))}
-        </div>
-
-        {/* Price Range */}
-        <div style={styles.filterSection}>
-          <h4 style={styles.filterLabel}>Price Range</h4>
-          <div style={{ display: 'flex', gap: 8, flexDirection: 'column' }}>
-            <input type="number" placeholder="Min ₹" defaultValue={minPrice} onBlur={e => updateParam('minPrice', e.target.value)}
-              style={styles.priceInput} />
-            <input type="number" placeholder="Max ₹" defaultValue={maxPrice} onBlur={e => updateParam('maxPrice', e.target.value)}
-              style={styles.priceInput} />
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div style={{ flex: 1 }}>
-        {/* Toolbar */}
-        <div style={styles.toolbar}>
-          <div style={styles.resultText}>
-            {search && <span style={{ color: '#94A3B8' }}>Results for "<strong style={{ color: '#00D4FF' }}>{search}</strong>" · </span>}
-            <strong style={{ color: '#fff' }}>{total}</strong> <span style={{ color: '#64748B' }}>products found</span>
-          </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <button style={styles.filterToggle} onClick={() => setShowFilters(!showFilters)}>
-              <SlidersHorizontal size={16} /> Filters
-            </button>
-            <select value={sort} onChange={e => updateParam('sort', e.target.value)} style={styles.sortSelect}>
-              <option value="">Sort: Relevance</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="rating">Best Rated</option>
-              <option value="newest">Newest First</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Products Grid */}
-        {loading ? (
-          <div className="loading-spinner">⚡ Loading products...</div>
-        ) : products.length === 0 ? (
-          <div style={styles.empty}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
-            <h3>No products found</h3>
-            <p style={{ color: '#64748B' }}>Try adjusting your filters</p>
-          </div>
-        ) : (
-          <>
-            <div className="grid-4">
-              {products.map(p => <ProductCard key={p._id} product={p} />)}
+      <div className="container products-layout">
+        {/* Sidebar Filters */}
+        <aside className={`products-sidebar ${showFilters ? 'open' : ''}`}>
+          <div style={styles.filterHeader}>
+            <h3 style={styles.filterTitle}><Filter size={18} /> Filters</h3>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+              <button style={styles.clearBtn} onClick={() => setSearchParams({})}>Clear All</button>
+              <button style={{ background: 'none', border: 'none', color: '#CBD5E1', cursor: 'pointer', display: showFilters ? 'block' : 'none' }} onClick={() => setShowFilters(false)}>
+                <X size={18} />
+              </button>
             </div>
-            {/* Pagination */}
-            {pages > 1 && (
-              <div style={styles.pagination}>
-                {Array.from({ length: pages }, (_, i) => i + 1).map(pageNum => (
-                  <button key={pageNum} onClick={() => updateParam('page', pageNum)}
-                    style={{ ...styles.pageBtn, background: pageNum === page ? '#00D4FF' : 'rgba(0,212,255,0.1)', color: pageNum === page ? '#000' : '#00D4FF' }}>
-                    {pageNum}
-                  </button>
-                ))}
+          </div>
+
+          {/* Category */}
+          <div style={styles.filterSection}>
+            <h4 style={styles.filterLabel}>Category</h4>
+            {CATEGORIES.map(cat => (
+              <label key={cat} style={styles.checkItem}>
+                <input type="radio" name="category" checked={category === cat} onChange={() => updateParam('category', cat)} style={{ accentColor: '#00D4FF' }} />
+                <span>{cat}</span>
+              </label>
+            ))}
+          </div>
+
+          {/* Brand */}
+          <div style={styles.filterSection}>
+            <h4 style={styles.filterLabel}>Brand</h4>
+            {BRANDS.map(b => (
+              <label key={b} style={styles.checkItem}>
+                <input type="radio" name="brand" checked={brand === b} onChange={() => updateParam('brand', b)} style={{ accentColor: '#00D4FF' }} />
+                <span>{b}</span>
+              </label>
+            ))}
+          </div>
+
+          {/* Price Range */}
+          <div style={styles.filterSection}>
+            <h4 style={styles.filterLabel}>Price Range</h4>
+            <div style={{ display: 'flex', gap: 8, flexDirection: 'column' }}>
+              <input type="number" placeholder="Min ₹" defaultValue={minPrice} onBlur={e => updateParam('minPrice', e.target.value)}
+                style={styles.priceInput} />
+              <input type="number" placeholder="Max ₹" defaultValue={maxPrice} onBlur={e => updateParam('maxPrice', e.target.value)}
+                style={styles.priceInput} />
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          {/* Toolbar */}
+          <div style={styles.toolbar}>
+            <div style={styles.resultText}>
+              {search && <span style={{ color: '#94A3B8' }}>Results for "<strong style={{ color: '#00D4FF' }}>{search}</strong>" · </span>}
+              <strong style={{ color: '#fff' }}>{total}</strong> <span style={{ color: '#64748B' }}>products found</span>
+            </div>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+              <button className="filter-toggle-btn" onClick={() => setShowFilters(!showFilters)}>
+                <SlidersHorizontal size={16} /> {showFilters ? 'Hide Filters' : 'Filters'}
+              </button>
+              <select value={sort} onChange={e => updateParam('sort', e.target.value)} style={styles.sortSelect}>
+                <option value="">Sort: Relevance</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Best Rated</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Products Grid */}
+          {loading ? (
+            <div className="loading-spinner">⚡ Loading products...</div>
+          ) : products.length === 0 ? (
+            <div style={styles.empty}>
+              <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
+              <h3 style={{ color: '#F1F5F9', marginBottom: 8 }}>No products found</h3>
+              <p style={{ color: '#64748B' }}>Try adjusting your search or filters</p>
+            </div>
+          ) : (
+            <>
+              <div className="grid-4">
+                {products.map(p => <ProductCard key={p._id} product={p} />)}
               </div>
-            )}
-          </>
-        )}
+              {/* Pagination */}
+              {pages > 1 && (
+                <div style={styles.pagination}>
+                  {Array.from({ length: pages }, (_, i) => i + 1).map(pageNum => (
+                    <button key={pageNum} onClick={() => updateParam('page', pageNum)}
+                      style={{ ...styles.pageBtn, background: pageNum === page ? '#00D4FF' : 'rgba(0,212,255,0.1)', color: pageNum === page ? '#000' : '#00D4FF' }}>
+                      {pageNum}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
-    </div>
     </>
   );
 }
 
 const styles = {
-  sidebar: { width: 240, flexShrink: 0, background: '#111827', border: '1px solid rgba(0,212,255,0.15)', borderRadius: 12, padding: 20, height: 'fit-content', position: 'sticky', top: 140 },
   filterHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
   filterTitle: { display: 'flex', alignItems: 'center', gap: 8, fontFamily: "'Orbitron', monospace", fontSize: 14, color: '#00D4FF' },
   clearBtn: { background: 'none', border: 'none', color: '#EF4444', cursor: 'pointer', fontSize: 12 },
   filterSection: { borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: 16, marginTop: 16 },
   filterLabel: { fontSize: 12, fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12, fontFamily: "'Orbitron', sans-serif" },
   checkItem: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, cursor: 'pointer', fontSize: 14, color: '#CBD5E1' },
- 
   priceInput: { width: '100%', padding: '8px 12px', background: '#1A2235', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 6, color: '#fff', fontSize: 13, fontFamily: "'Exo 2', sans-serif", outline: 'none' },
   toolbar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 10 },
   resultText: { fontSize: 14 },
-  filterToggle: { display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', background: 'rgba(0,212,255,0.1)', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 8, color: '#00D4FF', cursor: 'pointer', fontSize: 13 },
   sortSelect: { padding: '8px 12px', background: '#1A2235', border: '1px solid rgba(0,212,255,0.2)', borderRadius: 8, color: '#fff', fontSize: 13, fontFamily: "'Exo 2', sans-serif", outline: 'none', cursor: 'pointer' },
   empty: { textAlign: 'center', padding: '80px 0', color: '#94A3B8' },
   pagination: { display: 'flex', justifyContent: 'center', gap: 8, marginTop: 30 },
